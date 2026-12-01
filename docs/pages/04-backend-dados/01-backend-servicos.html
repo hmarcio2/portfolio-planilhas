@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backend (FastAPI), DI e Serviços Externos — Documentação</title>
+<script>(function(){var t=null;try{t=localStorage.getItem('doc:theme')}catch(e){}document.documentElement.dataset.theme=t||'light';})();</script>
+<link rel="stylesheet" href="../../assets/app.css">
+</head>
+<body data-root="../.." data-section="backend-dados" data-page="doc-backend-servicos">
+<div class="app">
+  <aside id="sidebar" aria-label="Navegação da documentação"></aside>
+  <div id="main">
+    <div class="topbar" id="topbar"></div>
+    <div id="content">
+      <section class="page active" id="backend-dados">
+        <article class="sub active" id="doc-backend-servicos" data-title="Backend (FastAPI), DI e Serviços Externos" data-ask="Quais variáveis de ambiente existem (nome, obrigatório, descrição), quais adaptadores externos vivem em services/ e quais bibliotecas Python sustentam o projeto?" data-make="Tabela de configuração .env (sem valores reais), tabela de adaptadores externos e dependências principais." data-done="Nenhuma variável ou integração externa fica oculta só no código.">
+<h3>Variáveis de ambiente (<code>.env.example</code> · segredos mascarados em <code>config_fingerprint()</code>)</h3>
+    <table>
+      <tr><th>Variável</th><th>Obrigatória?</th><th>Padrão</th><th>Descrição</th></tr>
+      <tr><td class="mono">DATABASE_URL</td><td>Prod / v2</td><td>—</td><td>DSN <code>postgresql+asyncpg://user_planilhas:...@data-postgres:5432/db_planilhas</code></td></tr>
+      <tr><td class="mono">ADMIN_API_KEY</td><td>Prod / v2</td><td>—</td><td>Segredo administrativo para rotas <code>/api/v1/admin/*</code></td></tr>
+      <tr><td class="mono">STORAGE_BACKEND / STORAGE_ROOT</td><td>Não</td><td><code>fs</code> / <code>./data/parquet</code></td><td>Backend do <code>StoragePort</code> (<code>fs</code> volume local ou <code>s3</code> MinIO)</td></tr>
+      <tr><td class="mono">PORTFOLIO_SHEETS_AUTH_MAX_MB</td><td>Não</td><td><code>25</code></td><td>Limite de upload autenticado em MB (Demo mantém <code>5</code> MB)</td></tr>
+      <tr><td class="mono">PORTFOLIO_SHEETS_MAX_CONCURRENT_DUCKDB</td><td>Não</td><td><code>2</code></td><td>Semáforo de montagens DuckDB concorrentes</td></tr>
+      <tr><td class="mono">LLM_PROVIDER / LLM_MODEL / GOOGLE_API_KEY</td><td>Sim (IA)</td><td><code>google_genai</code> / <code>gemini-flash-lite-latest</code></td><td>Provedor primário de IA</td></tr>
+      <tr><td class="mono">LOCAL_LLM_ENABLED / LOCAL_LLM_*</td><td>Não</td><td><code>false</code> (VPS) / <code>true</code> (dev)</td><td>Fallback automático para Ollama local (<code>llama3.1:8b</code>)</td></tr>
+      <tr><td class="mono">LANGFUSE_* / SENTRY_DSN</td><td>Não</td><td>Cloud free</td><td>Observabilidade de traces IA e captura de exceções</td></tr>
+    </table>
+
+    <h3>Adaptadores externos e injeção de dependências</h3>
+    <p>A raiz de composição vive em <code>app/api/dependencies.py</code> (<code>AppContainer</code> + <code>build_container</code>), permitindo trocar qualquer repositório, <code>StoragePort</code>, <code>EmbeddingPort</code> ou <code>LLMProvider</code> em testes sem mocks globais.</p>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Diagrama ampliado"></div>
+<noscript><p style="padding:20px">Este documento precisa de JavaScript para exibir o menu e os diagramas.</p></noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.min.js"></script>
+<script src="../../assets/index-data.js"></script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

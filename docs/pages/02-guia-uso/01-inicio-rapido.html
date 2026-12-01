@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Início Rápido (Quickstart — 5 minutos) — Documentação</title>
+<script>(function(){var t=null;try{t=localStorage.getItem('doc:theme')}catch(e){}document.documentElement.dataset.theme=t||'light';})();</script>
+<link rel="stylesheet" href="../../assets/app.css">
+</head>
+<body data-root="../.." data-section="guia-uso" data-page="doc-inicio-rapido">
+<div class="app">
+  <aside id="sidebar" aria-label="Navegação da documentação"></aside>
+  <div id="main">
+    <div class="topbar" id="topbar"></div>
+    <div id="content">
+      <section class="page active" id="guia-uso">
+        <article class="sub active" id="doc-inicio-rapido" data-title="Início Rápido (Quickstart — 5 minutos)" data-ask="Quais versões de ferramentas (Python, Docker, Node), variáveis obrigatórias do .env.example e comandos para subir e validar o healthcheck?" data-make="Lista de pré-requisitos, comandos copiáveis de setup/run e teste de fumaça verificável." data-done="Todos os comandos foram testados em ambiente limpo e o healthcheck retorna 200 OK.">
+<h3>Pré-requisitos</h3>
+    <ul>
+      <li><b>Docker Desktop / Docker Engine</b> (Compose v2)</li>
+      <li><b>Python 3.12+</b> (validado também em Python 3.14)</li>
+      <li>Chave <code>GOOGLE_API_KEY</code> (opcional: sem chave roda em modo offline <code>echo</code> ou via Ollama local <code>llama3.1:8b</code>)</li>
+    </ul>
+
+    <h3>Subir localmente em 5 minutos</h3>
+    <pre class="code"># 1. Subir a stack compartilhada _data (PostgreSQL 16 + pgvector + Apache AGE)
+cd _data
+python scripts/gen_env.py
+docker compose -f compose.yml -f compose.local.yml up -d --build
+python scripts/smoke_test.py
+
+# 2. Aplicar migrações Alembic em db_planilhas (9 tabelas + índice HNSW)
+cd ../02-agente-planilhas
+# Defina DATABASE_URL=postgresql+asyncpg://user_planilhas:&lt;SENHA&gt;@127.0.0.1:15432/db_planilhas
+alembic upgrade head
+
+# 3. Provisionar tenant/projeto inicial e emitir API Key de desenvolvimento
+python -m app.cli bootstrap --tenant dev --project default
+
+# 4. Iniciar a API FastAPI (REST + SSE + A2A + Web Playground)
+uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000</pre>
+
+    <h3>Teste de fumaça (Healthcheck + Agent Card)</h3>
+    <pre class="code">curl http://127.0.0.1:8000/health
+# Esperado 200 OK: {"status":"ok","db":"ok","storage":"ok","sessions":0,"version":"2.0.0-alpha.1","agent":"AGT-01"}
+
+curl http://127.0.0.1:8000/.well-known/agent.json
+# Retorna o Agent Card Google A2A com 3 skills e esquema apiKey</pre>
+
+    <h3>Execução via Docker local (integrado à rede <code>data-net</code>)</h3>
+    <pre class="code">docker build --build-context core=../_core -t portfolio-planilhas:v2-local .
+docker compose -f compose.local.yml up -d
+curl http://127.0.0.1:18000/health</pre>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Diagrama ampliado"></div>
+<noscript><p style="padding:20px">Este documento precisa de JavaScript para exibir o menu e os diagramas.</p></noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.min.js"></script>
+<script src="../../assets/index-data.js"></script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

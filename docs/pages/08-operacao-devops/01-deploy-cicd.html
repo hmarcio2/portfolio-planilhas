@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topologia de Deploy, Ambientes e CI/CD — Documentação</title>
+<script>(function(){var t=null;try{t=localStorage.getItem('doc:theme')}catch(e){}document.documentElement.dataset.theme=t||'light';})();</script>
+<link rel="stylesheet" href="../../assets/app.css">
+</head>
+<body data-root="../.." data-section="operacao-devops" data-page="doc-ops-deploy">
+<div class="app">
+  <aside id="sidebar" aria-label="Navegação da documentação"></aside>
+  <div id="main">
+    <div class="topbar" id="topbar"></div>
+    <div id="content">
+      <section class="page active" id="operacao-devops">
+        <article class="sub active" id="doc-ops-deploy" data-title="Topologia de Deploy, Ambientes e CI/CD" data-ask="Qual o fluxo real de build, testes e deploy (GitHub Actions → VPS/Docker/GitHub Pages) e como fazer rollback em menos de 5 minutos?" data-make="Diagrama do pipeline CI/CD real, tabela de ambientes e comando exato de rollback." data-done="Deploy e rollback estão documentados com comandos verificados.">
+<h3>Topologia pronta para a Hostinger KVM 4</h3>
+    <p>Os manifestos de produção estão calibrados com os números M1–M4:</p>
+    <ul>
+      <li><code>_data/compose.yml</code>: sobe <code>data-postgres</code> na rede privada <code>data-net</code> (<code>mem_limit: 1536m</code>, <code>cpus: 2.0</code>, logs <code>10m × 3</code>).</li>
+      <li><code>02-agente-planilhas/compose.yml</code>: conecta <code>planilhas-api</code> nas redes <code>edge</code> e <code>data-net</code>, monta <code>portfolio_datasets_parquet:/srv/data/parquet</code> (<code>mem_limit: 1536m</code>, <code>cpus: 2.0</code>, <code>read_only: true</code>, <code>tmpfs 512m</code>).</li>
+      <li><code>02-agente-planilhas/deploy/planilhas.caddy</code>: <code>request_body.max_size 26MB</code> e <code>flush_interval -1</code> para SSE e A2A streaming.</li>
+    </ul>
+
+    <h3>Status do pipeline e procedimento de rollback</h3>
+    <ul>
+      <li><b>Status atual:</b> pronto para subir na Hostinger KVM 4 assim que o deploy for agendado (<code>TF-08.1</code> / <code>TF-08.2</code> — bloqueio externo de billing no GitHub Actions impede build automático no GHCR por enquanto; alternativa imediata é build/compose via SSH).</li>
+      <li><b>Rollback (&lt; 2 min):</b> fixar <code>IMAGE_TAG=&lt;sha-anterior&gt;</code> no <code>.env</code> da VPS e executar <code>docker compose up -d</code>; para schema, <code>alembic downgrade -1</code> após backup pré-migração.</li>
+    </ul>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Diagrama ampliado"></div>
+<noscript><p style="padding:20px">Este documento precisa de JavaScript para exibir o menu e os diagramas.</p></noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.min.js"></script>
+<script src="../../assets/index-data.js"></script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

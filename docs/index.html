@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentação — Agente Analista de Planilhas (Plataforma API + A2A)</title>
+<script>(function(){var t=null;try{t=localStorage.getItem('doc:theme')}catch(e){}document.documentElement.dataset.theme=t||'light';})();</script>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-root="." data-section="capa" data-page="capa">
+<div class="app">
+  <aside id="sidebar" aria-label="Navegação da documentação"></aside>
+  <div id="main">
+    <div class="topbar" id="topbar"></div>
+    <div id="content">
+      <div class="cover-hero">
+        <div class="eyebrow" id="coverKind">Documentação da Solução · v1.0</div>
+        <h1 id="coverProject">Agente Analista de Planilhas (Plataforma API + A2A)</h1>
+        <p class="lead">Documentação viva <b>as-built</b> (o que foi construído e opera em produção), organizada por público-alvo (Diátaxis + arc42 + C4) e modularizada em páginas e subpáginas leves.</p>
+        <div class="cover-meta" id="coverMeta"></div>
+      </div>
+
+      <h3>Escolha sua visão de leitura (por público-alvo)</h3>
+      <p>Cada visão abaixo possui URL própria e estável para link direto a partir do portfólio, currículo ou apresentação técnica — sem precisar duplicar documentação.</p>
+      <div class="audience-grid" id="audienceCards"></div>
+
+      <div class="callout info">
+        <span class="t">Fonte única de verdade (repositório do projeto → portfólio)</span>
+        Esta documentação vive na pasta <code>docs/</code> do próprio repositório da solução e pode ser publicada via GitHub Pages ou rota dedicada na VPS. Agentes de IA devem ler primeiro <code>manifest.json</code>, editar apenas a subpágina necessária em <code>pages/</code> (~95% menos tokens) e rodar <code>python scripts/atualizar_indice.py</code>.
+      </div>
+
+      <h3>Mapa das 10 seções da documentação</h3>
+      <div class="sec-grid" id="sectionCards"></div>
+    </div>
+  </div>
+</div>
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Diagrama ampliado"></div>
+<noscript><p style="padding:20px">Este documento precisa de JavaScript para exibir o menu e os diagramas.</p></noscript>
+<script src="assets/index-data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

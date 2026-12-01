@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telas, Estados, Acessibilidade e Performance Web — Documentação</title>
+<script>(function(){var t=null;try{t=localStorage.getItem('doc:theme')}catch(e){}document.documentElement.dataset.theme=t||'light';})();</script>
+<link rel="stylesheet" href="../../assets/app.css">
+</head>
+<body data-root="../.." data-section="frontend" data-page="doc-frontend-telas">
+<div class="app">
+  <aside id="sidebar" aria-label="Navegação da documentação"></aside>
+  <div id="main">
+    <div class="topbar" id="topbar"></div>
+    <div id="content">
+      <section class="page active" id="frontend">
+        <article class="sub active" id="doc-frontend-telas" data-title="Telas, Estados, Acessibilidade e Performance Web" data-ask="Quais telas/rotas estão entregues, como erros com error_id são mostrados e quais métricas de acessibilidade (WCAG) e bundle/Lighthouse foram medidas?" data-make="Inventário de telas e tabela de métricas medidas de acessibilidade e performance." data-done="Todas as rotas principais e resultados reais de Lighthouse/a11y estão registrados.">
+<table>
+      <tr><th>Tela / Estado</th><th>Recursos entregues</th><th>Acessibilidade / UX</th></tr>
+      <tr><td>Aba Modo Demo</td><td>Upload drag-and-drop, inspeção de tabelas/colunas, chat SSE com chips de SQL/gráfico, botão Parar, feedback 👍/👎 e download <code>analise.md</code></td><td><code>role="log"</code>, <code>aria-live="polite"</code>, <code>role="status"</code>, <code>aria-pressed</code>, foco visível</td></tr>
+      <tr><td>Aba Playground API / A2A</td><td>Conexão por API Key, upload versionado, busca semântica, checkboxes multi-dataset (máx. 5), exclusão com <code>?purge=true</code> e inspetor cURL/A2A</td><td>Tabs acessíveis (<code>role="tablist"</code>, <code>aria-selected</code>), estados de erro claros com <code>error_id</code></td></tr>
+    </table>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Diagrama ampliado"></div>
+<noscript><p style="padding:20px">Este documento precisa de JavaScript para exibir o menu e os diagramas.</p></noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.min.js"></script>
+<script src="../../assets/index-data.js"></script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

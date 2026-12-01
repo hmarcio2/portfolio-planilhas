@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório de Testes e Cobertura Real — Documentação</title>
+<script>(function(){var t=null;try{t=localStorage.getItem('doc:theme')}catch(e){}document.documentElement.dataset.theme=t||'light';})();</script>
+<link rel="stylesheet" href="../../assets/app.css">
+</head>
+<body data-root="../.." data-section="qualidade-seguranca" data-page="doc-qualidade-testes">
+<div class="app">
+  <aside id="sidebar" aria-label="Navegação da documentação"></aside>
+  <div id="main">
+    <div class="topbar" id="topbar"></div>
+    <div id="content">
+      <section class="page active" id="qualidade-seguranca">
+        <article class="sub active" id="doc-qualidade-testes" data-title="Relatório de Testes e Cobertura Real" data-ask="Quais suítes de testes rodam no CI, quantos testes passam, qual a cobertura medida e qual comando reproduz localmente?" data-make="Tabela de suítes de teste com números reais e comandos exatos de execução." data-done="Qualquer avaliador técnico consegue rodar os mesmos testes do CI localmente.">
+<h3>Suítes automatizadas verificadas (2026-11-30)</h3>
+    <table>
+      <tr><th>Suíte / Repositório</th><th>Resultado</th><th>O que valida</th><th>Comando</th></tr>
+      <tr><td><code>02-agente-planilhas/tests</code></td><td><b>128 passed</b></td><td>Legado v1 (106), AST fronteiras hexagonais (T-14), Fundação/URN/ORM (T-13), Tenancy/IAM/Cotas (T-01, T-03, T-10), DP-01/02/03 (T-02, T-04, T-11), DuckDB JOIN + SQL adversarial (T-05..T-07), A2A (T-08, T-09), Demo/UI (T-12) e Eval v2 (EV-14)</td><td><code>pytest -q</code></td></tr>
+      <tr><td><code>_data/tests</code></td><td><b>5 passed</b></td><td>Compose sem portas públicas em prod, rede <code>data-net internal: true</code>, init multi-app e <code>gen_env.py</code></td><td><code>pytest -q</code></td></tr>
+      <tr><td>Smoke test <code>_data</code> (Docker ao vivo)</td><td><b>100% OK</b></td><td>Role não-superuser (<code>rolsuper=f</code>), Relacional, <code>JSONB/GIN</code>, <code>pgvector HNSW</code>, <code>Apache AGE</code> e <code>backup.py --verify-restore</code></td><td><code>python _data/scripts/smoke_test.py</code></td></tr>
+      <tr><td>E2E Plataforma v2.0 (PG16 ao vivo)</td><td><b>100% OK</b></td><td>Admin CRUD → Upload 2 CSVs → busca <code>pgvector</code> HNSW → REST JOIN → <code>report.md</code> → A2A <code>message/send</code> + <code>tasks/get</code> → <code>?purge=true</code></td><td>Verificado em <code>data-postgres</code></td></tr>
+    </table>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Diagrama ampliado"></div>
+<noscript><p style="padding:20px">Este documento precisa de JavaScript para exibir o menu e os diagramas.</p></noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.min.js"></script>
+<script src="../../assets/index-data.js"></script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

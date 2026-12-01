@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitetura de Software (C4 L3, Domínio e Pastas) — Documentação</title>
+<script>(function(){var t=null;try{t=localStorage.getItem('doc:theme')}catch(e){}document.documentElement.dataset.theme=t||'light';})();</script>
+<link rel="stylesheet" href="../../assets/app.css">
+</head>
+<body data-root="../.." data-section="arquitetura" data-page="doc-arq-software">
+<div class="app">
+  <aside id="sidebar" aria-label="Navegação da documentação"></aside>
+  <div id="main">
+    <div class="topbar" id="topbar"></div>
+    <div id="content">
+      <section class="page active" id="arquitetura">
+        <article class="sub active" id="doc-arq-software" data-title="Arquitetura de Software (C4 L3, Domínio e Pastas)" data-ask="Qual a organização real de pastas do repositório, quais Bounded Contexts existem e como uma requisição atravessa as camadas?" data-make="Diagrama C4 L3 (componentes internos), árvore real de diretórios e responsabilidades de cada camada." data-done="Qualquer desenvolvedor encontra em segundos onde ficam rotas, casos de uso, domínio, repositórios e serviços externos.">
+<h3>Diagrama de componentes internos (C4 Nível 3)</h3>
+    <div class="diagram" data-caption="Modular Monolith + Arquitetura Hexagonal implementada em 02-agente-planilhas/app">
+      <script type="text/mermaid">
+flowchart LR
+  subgraph API["app/api/ · Adaptadores de Entrada"]
+    R_ADM["admin_routes · /api/v1/admin/*"]:::client
+    R_DS["datasets_routes · /api/v1/datasets*"]:::client
+    R_QRY["query_routes · /api/v1/query, /report.md, /feedback"]:::client
+    R_A2A["a2a_routes · /.well-known/agent.json, /a2a"]:::client
+    R_DEMO["routes · /health + /api/v1/demo/*"]:::client
+  end
+  subgraph UC["app/application/ · Casos de Uso"]
+    U_TEN["tenancy_uc"]:::svc
+    U_ING["ingestion_uc (DP-01/02/03)"]:::svc
+    U_QRY["query_uc"]:::svc
+    U_A2A["a2a_uc"]:::svc
+  end
+  subgraph DOM["app/domain/ · Núcleo Puro"]
+    D_URN["urn · DatasetURN, AuthContext, A2ATaskState"]:::data
+    D_PORT["ports · Protocols Hexagonais"]:::data
+    D_SQL["sql_guard + grounding + report"]:::data
+  end
+  subgraph AGT["app/agents/sheets_analyst/"]
+    FAC["__init__.py (fachada pública AGT-01)"]:::svc
+  end
+  subgraph OUT["app/infrastructure/ &amp; app/services/"]
+    DB["infrastructure/db/ · 5 repositórios SQLAlchemy async"]:::infra
+    ENG["services/duckdb_engine · Sandbox multi-dataset"]:::infra
+    ST["services/parquet_storage · FS &amp; S3"]:::infra
+    EMB["services/embeddings · Gemini &amp; Local Hash"]:::ext
+  end
+  R_ADM --> U_TEN
+  R_DS --> U_ING
+  R_QRY --> U_QRY
+  R_A2A --> U_A2A --> U_QRY
+  U_TEN & U_ING & U_QRY & U_A2A --> D_PORT
+  U_QRY --> FAC --> D_SQL
+  DB & ENG & ST & EMB -.-> D_PORT
+      </script>
+    </div>
+
+    <h3>Árvore real de diretórios</h3>
+    <pre class="code">02-agente-planilhas/
+├── alembic.ini · migrations/versions/0001_initial_schema.py
+├── app/
+│   ├── main.py · cli.py                      # Composition root + CLI bootstrap
+│   ├── core/        (config.py, errors.py, middleware.py)
+│   ├── domain/      (models.py, urn.py, ports.py, sql_guard.py, grounding.py, report.py)
+│   ├── application/ (tenancy_uc.py, ingestion_uc.py, query_uc.py, a2a_uc.py)
+│   ├── agents/sheets_analyst/ (__init__.py + internos privados _*.py)
+│   ├── infrastructure/db/     (base.py, models.py, session.py, 5 repositórios)
+│   ├── services/    (storage.py, parquet_storage.py, duckdb_engine.py, embeddings.py, llm.py)
+│   └── api/         (dependencies.py, auth.py, admin_routes.py, datasets_routes.py, query_routes.py, a2a_routes.py, routes.py)
+├── examples/a2a_client.py
+├── evaluation/      (cases.py EV-01..EV-13, run_eval.py N× com --delay)
+├── tests/           (128 testes automatizados incl. AST T-14 e T-01..T-13)
+├── web/             (Playground v2.0 Demo + API/A2A)
+└── docs/            (Esta Documentação Tipo 2)</pre>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Diagrama ampliado"></div>
+<noscript><p style="padding:20px">Este documento precisa de JavaScript para exibir o menu e os diagramas.</p></noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.min.js"></script>
+<script src="../../assets/index-data.js"></script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+{
+  "schema_version": 3,
+  "meta": {
+    "project": "Agente Analista de Planilhas (Plataforma API + A2A)",
+    "kind": "Documentação da Solução",
+    "version": "2.0.0-alpha.1",
+    "status": "As-Built (pronta para deploy VPS)",
+    "updated": "2026-11-30",
+    "repo": "hmarcio2/portfolio-planilhas",
+    "template": "documentacao-template 1.0 (repo 3.1.0)",
+    "template_sha256": "eab5f84df693e0603913915ab31d51a62f902fac4f3c44abc84076b6cbf047ed"
+  },
+  "audience_views": [
+    {
+      "key": "exec",
+      "audience": "Recrutador · Gestor · Cliente",
+      "title": "Visão Executiva e Caso de Uso",
+      "desc": "Pitch de 30 s, KPIs reais medidos, demonstração visual, caso de uso antes/depois em 3 passos e C4 Nível 1 — pronto para link direto do portfólio.",
+      "file": "pages/01-visao-geral/01-visao-executiva.html"
+    },
+    {
+      "key": "tech",
+      "audience": "Tech Lead · Staff · Entrevistador",
+      "title": "Visão Técnica e Arquitetura (As-Built)",
+      "desc": "Modular Monolith + Hexagonal, C4 Nível 2 real, top trade-offs/ADRs, cobertura de testes, eval de IA (MLflow/Langfuse) e links de auditoria.",
+      "file": "pages/01-visao-geral/02-visao-tecnica.html"
+    },
+    {
+      "key": "full",
+      "audience": "Engenharia · Operação · Agentes IA",
+      "title": "Documentação Completa (Uso → Runbooks)",
+      "desc": "10 seções e 30 subpáginas leves (~4 KB em média): Quickstart, How-to, C4 L1–L3, Backend/Dados, IA, Frontend, Qualidade/Segurança, SRE e ADRs.",
+      "file": "pages/02-guia-uso/01-inicio-rapido.html"
+    }
+  ],
+  "sections": [
+    {
+      "id": "visao-geral",
+      "title": "Visão Geral e Públicos-Alvo",
+      "desc": "Portas de entrada sob medida para Recrutador/Gestor/Cliente e Tech Lead/Staff, escopo entregue e painel automático.",
+      "status": "decidido",
+      "ask": "Qual o pitch de negócio, demonstração visual, resultados medidos em produção, resumo técnico para entrevistadores e o que ficou fora de escopo (limites conhecidos)?",
+      "make": "Visão Executiva (Recrutador/Gestor/Cliente), Visão Técnica (Tech Lead/Staff), Escopo Entregue + Limites Conhecidos e Painel automático.",
+      "done": "Visão Executiva e Visão Técnica sem pendências, com números reais medidos e links funcionais prontos para o portfólio.",
+      "pages": [
+        {
+          "id": "doc-visao-executiva",
+          "title": "Visão Executiva e Caso de Uso (Recrutador · Gestor · Cliente)",
+          "file": "pages/01-visao-geral/01-visao-executiva.html",
+          "ask": "Qual problema real foi resolvido, qual a demonstração visual (link/GIF/prints), como o usuário usa em 3 passos e quais métricas reais foram medidas após o deploy?",
+          "make": "Página de apresentação/venda técnica sem jargão interno: pitch de 30 s, KPIs medidos, caso de uso antes/depois, C4 Nível 1 real e links diretos.",
+          "done": "Um recrutador, gestor ou cliente entende em menos de 2 minutos o impacto real do projeto e consegue testar ou visualizar a demonstração."
+        },
+        {
+          "id": "doc-visao-tecnica",
+          "title": "Visão Técnica e Arquitetura (Tech Lead · Staff · Entrevistador)",
+          "file": "pages/01-visao-geral/02-visao-tecnica.html",
+          "ask": "Qual o estilo arquitetural efetivamente implementado, os 3–5 trade-offs mais relevantes (ADRs), os números reais de testes/eval/latência e os pontos que merecem inspeção no código?",
+          "make": "Síntese técnica densa (arc42 stakeholder view) ligando arquitetura real, trade-offs, qualidade medida e links diretos de deep-dive.",
+          "done": "Um Tech Lead ou Staff Engineer entende em 3 minutos a arquitetura as-built, as justificativas técnicas e sabe onde auditar código, contratos e métricas."
+        },
+        {
+          "id": "doc-escopo-entregue",
+          "title": "Escopo Entregue, Módulos Ativos e Limites Conhecidos",
+          "file": "pages/01-visao-geral/03-escopo-entregue.html",
+          "ask": "Quais capacidades estão entregues em produção (CAP-xx), quais módulos técnicos estão ativos (Backend, Dados, ML/DL, LLMs, Frontend), quais limitações conhecidas existem e quais termos do domínio precisam de glossário?",
+          "make": "Tabela de capacidades entregues, matriz de módulos ativos, limites conhecidos transparentes e glossário.",
+          "done": "Fica inequívoco o que a solução faz hoje e o que foi intencionalmente deixado fora ou adiado."
+        },
+        {
+          "id": "doc-painel",
+          "title": "Painel da Documentação",
+          "file": "pages/01-visao-geral/04-painel-docs.html",
+          "ask": "Nada a coletar: calculado automaticamente por scripts/atualizar_indice.py.",
+          "make": "Não editar à mão. Usar para verificar seções pendentes antes de publicar no portfólio.",
+          "done": "Zero pendências nas seções ativas e Visão Executiva + Técnica marcadas como Publicadas."
+        }
+      ]
+    },
+    {
+      "id": "guia-uso",
+      "title": "Guia de Uso e Início Rápido",
+      "desc": "Diátaxis Tutorial & How-to: como subir localmente em 5 minutos, fluxos práticos de uso e solução de problemas.",
+      "status": "decidido",
+      "ask": "Quais pré-requisitos, comandos exatos para subir localmente, principais fluxos práticos (How-to) e erros mais comuns (FAQ)?",
+      "make": "Quickstart reproduzível (copiar e colar), exemplos reais de requisição/uso e tabela de troubleshooting.",
+      "done": "Uma pessoa nova consegue subir e testar a solução localmente em até 5 minutos seguindo apenas esta seção.",
+      "pages": [
+        {
+          "id": "doc-inicio-rapido",
+          "title": "Início Rápido (Quickstart — 5 minutos)",
+          "file": "pages/02-guia-uso/01-inicio-rapido.html",
+          "ask": "Quais versões de ferramentas (Python, Docker, Node), variáveis obrigatórias do .env.example e comandos para subir e validar o healthcheck?",
+          "make": "Lista de pré-requisitos, comandos copiáveis de setup/run e teste de fumaça verificável.",
+          "done": "Todos os comandos foram testados em ambiente limpo e o healthcheck retorna 200 OK."
+        },
+        {
+          "id": "doc-casos-uso",
+          "title": "Guias Práticos (How-to) e Fluxos Principais",
+          "file": "pages/02-guia-uso/02-casos-de-uso.html",
+          "ask": "Quais são os 2 a 4 fluxos operacionais que um integrador ou usuário mais precisa executar no dia a dia?",
+          "make": "Guias passo a passo com entradas, saídas esperadas e exemplos copiáveis (UC-xx).",
+          "done": "Cada fluxo principal da solução possui um exemplo completo de ponta a ponta."
+        },
+        {
+          "id": "doc-troubleshooting",
+          "title": "FAQ e Solução de Problemas Comuns",
+          "file": "pages/02-guia-uso/03-faq-troubleshooting.html",
+          "ask": "Quais erros costumam aparecer no setup local ou na integração (CORS, auth, banco, timeout de LLM) e como resolver rápido?",
+          "make": "Tabela direta Sintoma → Causa provável → Como resolver.",
+          "done": "Cobre pelo menos os 4 problemas mais comuns em desenvolvimento e integração."
+        }
+      ]
+    },
+    {
+      "id": "arquitetura",
+      "title": "Arquitetura da Solução (As-Built)",
+      "desc": "C4 L1–L3, estrutura real de código, multi-tenancy, IAM e contratos definitivos de API, eventos e erros.",
+      "status": "decidido",
+      "ask": "Como o sistema realmente está desenhado em produção (C4 L1–L3, pastas, Bounded Contexts, Tenancy, IAM, endpoints e contrato de erros)?",
+      "make": "Diagramas C4 atualizados com o código real, mapa de pastas/camadas e referência de contratos.",
+      "done": "Os diagramas e contratos refletem 100% do código em produção (sem divergências com o plano original).",
+      "pages": [
+        {
+          "id": "doc-arq-c4",
+          "title": "C4 Nível 1 e Nível 2 (Contexto e Contêineres Reais)",
+          "file": "pages/03-arquitetura/01-contexto-containers.html",
+          "ask": "Quais contêineres, bancos, filas, serviços externos e fronteiras de rede existem de fato em produção?",
+          "make": "Diagrama C4 L2 real + tabela de responsabilidades de cada contêiner e protocolo de comunicação.",
+          "done": "Todo contêiner do docker-compose/produção aparece no diagrama e na tabela."
+        },
+        {
+          "id": "doc-arq-software",
+          "title": "Arquitetura de Software (C4 L3, Domínio e Pastas)",
+          "file": "pages/03-arquitetura/02-software-modulos.html",
+          "ask": "Qual a organização real de pastas do repositório, quais Bounded Contexts existem e como uma requisição atravessa as camadas?",
+          "make": "Diagrama C4 L3 (componentes internos), árvore real de diretórios e responsabilidades de cada camada.",
+          "done": "Qualquer desenvolvedor encontra em segundos onde ficam rotas, casos de uso, domínio, repositórios e serviços externos."
+        },
+        {
+          "id": "doc-arq-transversal",
+          "title": "Multi-tenancy, IAM e Fluxos Transversais",
+          "file": "pages/03-arquitetura/03-transversal-tenancy-iam.html",
+          "ask": "Como o sistema autentica/autoriza chamadas, isola dados/credenciais entre clientes (se multi-tenant) e controla concorrência/rate limit?",
+          "make": "Tabela de políticas reais de IAM, isolamento por tenant e diagrama de sequência do fluxo autenticado.",
+          "done": "Fica explícito como um cliente nunca acessa dados ou recursos de outro cliente."
+        },
+        {
+          "id": "doc-arq-contratos",
+          "title": "Contratos de API, Eventos e Padrão de Erros",
+          "file": "pages/03-arquitetura/04-contratos-api-erros.html",
+          "ask": "Quais são os endpoints públicos/internos em produção, os eventos/webhooks emitidos e o formato padronizado de resposta de erro?",
+          "make": "Tabela de endpoints reais (API-xx), link do OpenAPI e contrato JSON de erro com error_id.",
+          "done": "Qualquer cliente/frontend consegue integrar com a API consultando esta página e o OpenAPI."
+        }
+      ]
+    },
+    {
+      "id": "backend-dados",
+      "title": "Backend e Banco de Dados",
+      "desc": "Implementação real em Python/FastAPI, serviços externos, modelagem PostgreSQL/vetorial e pipelines de dados.",
+      "status": "decidido",
+      "ask": "Como o backend está configurado (DI, .env, serviços externos), qual o esquema real do banco (ER + migrations) e quais pipelines de dados (ETL/ELT/RAG) operam?",
+      "make": "Referência técnica do backend, diagrama ER real e fichas dos pipelines DP-xx (quando ativos).",
+      "done": "Todas as variáveis de ambiente (sem segredos), tabelas/índices e pipelines ativos estão documentados.",
+      "pages": [
+        {
+          "id": "doc-backend-servicos",
+          "title": "Backend (FastAPI), DI e Serviços Externos",
+          "file": "pages/04-backend-dados/01-backend-servicos.html",
+          "ask": "Quais variáveis de ambiente existem (nome, obrigatório, descrição), quais adaptadores externos vivem em services/ e quais bibliotecas Python sustentam o projeto?",
+          "make": "Tabela de configuração .env (sem valores reais), tabela de adaptadores externos e dependências principais.",
+          "done": "Nenhuma variável ou integração externa fica oculta só no código."
+        },
+        {
+          "id": "doc-modelo-dados",
+          "title": "Modelo de Dados (PostgreSQL / Vetorial) e Migrations",
+          "file": "pages/04-backend-dados/02-modelo-dados.html",
+          "ask": "Quais são as tabelas/coleções reais em produção, seus relacionamentos (ER), índices críticos, política de soft-delete/expurgo e como rodar migrations?",
+          "make": "Diagrama ER real, tabela de entidades/índices e comandos de migration.",
+          "done": "O diagrama ER e a política de retenção batem com o esquema atual do banco."
+        },
+        {
+          "id": "doc-pipelines-dados",
+          "title": "Engenharia de Dados e Pipelines (ETL / ELT / RAG)",
+          "file": "pages/04-backend-dados/03-pipelines-dados.html",
+          "ask": "Quais pipelines de dados/ingestão (DP-xx) existem, como garantem idempotência e qualidade, onde caem falhas (DLQ) e como fazer reindexação/backfill sem downtime?",
+          "make": "Diagrama de fluxo de dados, tabela de pipelines DP-xx e procedimento de backfill.",
+          "done": "Se o módulo de Dados estiver ativo, todo pipeline em produção está documentado com comando de execução e reprocessamento."
+        }
+      ]
+    },
+    {
+      "id": "engenharia-ia",
+      "title": "Engenharia de IA (ML, DL e LLMs)",
+      "desc": "Model Cards (MLflow), arquitetura real de agentes/RAG, guardrails, resultados de eval (N×) e custos no Langfuse.",
+      "status": "decidido",
+      "ask": "Quais modelos ML/DL (MLflow) e/ou agentes LLM/RAG (Langfuse) estão em produção, quais métricas reais de avaliação foram obtidas e quais guardrails protegem o sistema?",
+      "make": "Model Cards, fichas dos agentes AGT-xx, relatório de eval N× e custos reais por chamada.",
+      "done": "Todo modelo ou agente em produção tem métricas medidas, versão registrada e limites claros.",
+      "pages": [
+        {
+          "id": "doc-ia-mlflow",
+          "title": "Model Card: ML / Deep Learning e MLflow",
+          "file": "pages/05-engenharia-ia/01-modelos-mlflow.html",
+          "ask": "Quais modelos clássicos ou de Deep Learning (ML-xx) estão ativos, qual baseline superaram, qual versão está no MLflow Registry e como o drift é monitorado?",
+          "make": "Tabela de Model Cards (ML-xx), comparativo baseline vs. produção e política de retreino.",
+          "done": "Qualquer pessoa consegue reproduzir o treino e conferir o desempenho medido do modelo ativo."
+        },
+        {
+          "id": "doc-ia-llm",
+          "title": "Agentes, RAG, Prompts e Guardrails",
+          "file": "pages/05-engenharia-ia/02-agentes-llm-rag.html",
+          "ask": "Quais agentes LLM (AGT-xx) estão em produção, qual a estratégia real de retrieval/chunking, quais ferramentas eles podem chamar e quais guardrails bloqueiam abuso ou alucinação?",
+          "make": "Diagrama do fluxo RAG/Agente, fichas dos agentes ativos e tabela de guardrails implementados.",
+          "done": "Fica claro qual modelo cada agente usa, o que ele pode ou não fazer e como responde quando não há evidência."
+        },
+        {
+          "id": "doc-ia-eval",
+          "title": "Resultados de Eval (N×), Langfuse e Custo Real",
+          "file": "pages/05-engenharia-ia/03-eval-custos-ia.html",
+          "ask": "Qual dataset de avaliação foi usado, quais notas reais foram medidas (em N execuções com juiz), qual a latência e qual o custo médio real por chamada?",
+          "make": "Tabela de resultados medidos de eval (EV-xx) e resumo de custos observados no Langfuse.",
+          "done": "Todas as métricas de IA desta página vêm de execuções medidas e datadas."
+        }
+      ]
+    },
+    {
+      "id": "frontend",
+      "title": "Frontend e Experiência do Usuário",
+      "desc": "Arquitetura entregue (SPA ou Widget embutível), design system final, telas, acessibilidade e performance web.",
+      "status": "decidido",
+      "ask": "Qual formato de frontend foi entregue (SPA React/Vite, Widget embutível ou nenhum), quais tokens finais foram aplicados, quais telas/estados existem e quais métricas de acessibilidade/performance foram medidas?",
+      "make": "Referência de arquitetura UI, snippet de integração (se widget), catálogo de telas e checklist WCAG/Web Vitals.",
+      "done": "Fica claro como rodar, estilizar, integrar e testar o frontend.",
+      "pages": [
+        {
+          "id": "doc-frontend-ui",
+          "title": "Arquitetura Frontend (SPA / Widget) e Design System",
+          "file": "pages/06-frontend/01-arquitetura-ui.html",
+          "ask": "O frontend é SPA, Widget embutível ou ambos? Como consome a API (apiFetch/OpenAPI) e qual o snippet de integração para clientes externos?",
+          "make": "Resumo da stack UI entregue, tokens de design finais e exemplo de integração.",
+          "done": "Um dev frontend consegue subir, manter ou embutir a interface sem adivinhar convenções."
+        },
+        {
+          "id": "doc-frontend-telas",
+          "title": "Telas, Estados, Acessibilidade e Performance Web",
+          "file": "pages/06-frontend/02-telas-fluxos-a11y.html",
+          "ask": "Quais telas/rotas estão entregues, como erros com error_id são mostrados e quais métricas de acessibilidade (WCAG) e bundle/Lighthouse foram medidas?",
+          "make": "Inventário de telas e tabela de métricas medidas de acessibilidade e performance.",
+          "done": "Todas as rotas principais e resultados reais de Lighthouse/a11y estão registrados."
+        }
+      ]
+    },
+    {
+      "id": "qualidade-seguranca",
+      "title": "Qualidade, Testes e Segurança",
+      "desc": "Relatório real de testes, comparativo Planejado vs. Medido (SLOs/benchmarks) e postura de segurança/LGPD.",
+      "status": "decidido",
+      "ask": "Quais resultados reais de testes (unitário, integração, E2E, carga), benchmarks de latência/capacidade e controles de segurança/LGPD foram verificados?",
+      "make": "Relatório reproduzível de testes, tabela de SLOs medidos e inventário de controles S-xx.",
+      "done": "Todos os números são reais e reproduzíveis pelos comandos documentados.",
+      "pages": [
+        {
+          "id": "doc-qualidade-testes",
+          "title": "Relatório de Testes e Cobertura Real",
+          "file": "pages/07-qualidade-seguranca/01-relatorio-testes.html",
+          "ask": "Quais suítes de testes rodam no CI, quantos testes passam, qual a cobertura medida e qual comando reproduz localmente?",
+          "make": "Tabela de suítes de teste com números reais e comandos exatos de execução.",
+          "done": "Qualquer avaliador técnico consegue rodar os mesmos testes do CI localmente."
+        },
+        {
+          "id": "doc-qualidade-slos",
+          "title": "SLOs, Capacidade Medida e Benchmarks",
+          "file": "pages/07-qualidade-seguranca/02-slos-performance.html",
+          "ask": "Como os números reais em produção ou teste de carga se comparam com os cenários de qualidade (QAS) planejados?",
+          "make": "Tabela comparativa Planejado (QAS) vs. Medido + consumo real de CPU/RAM por contêiner.",
+          "done": "Cada SLO crítico possui valor medido, data e método de medição."
+        },
+        {
+          "id": "doc-seguranca-lgpd",
+          "title": "Postura de Segurança, Segredos e LGPD",
+          "file": "pages/07-qualidade-seguranca/03-seguranca-lgpd.html",
+          "ask": "Quais ameaças (OWASP / LLM Top 10) foram mitigadas, como os segredos são geridos, quais dados pessoais são tratados (LGPD) e quais riscos residuais foram aceitos?",
+          "make": "Tabela de controles implementados (S-xx), inventário LGPD e riscos residuais.",
+          "done": "Segurança e privacidade comprovadas por controles verificáveis e sem segredos expostos."
+        }
+      ]
+    },
+    {
+      "id": "operacao-devops",
+      "title": "Operação, Deploy e Runbooks (SRE)",
+      "desc": "Topologia real de deploy, pipeline CI/CD, observabilidade (Sentry/Grafana/Langfuse) e runbooks de incidentes.",
+      "status": "decidido",
+      "ask": "Como o deploy roda em produção (VPS/Docker/CI-CD), onde ficam dashboards e alertas ativos e quais runbooks (RB-xx) resolvem incidentes e restore?",
+      "make": "Diagrama de deploy/CI-CD, tabela de alertas A-xx e runbooks prontos para execução.",
+      "done": "Em caso de incidente às 3h da manhã, qualquer pessoa segue o runbook e restaura o serviço.",
+      "pages": [
+        {
+          "id": "doc-ops-deploy",
+          "title": "Topologia de Deploy, Ambientes e CI/CD",
+          "file": "pages/08-operacao-devops/01-deploy-cicd.html",
+          "ask": "Qual o fluxo real de build, testes e deploy (GitHub Actions → VPS/Docker/GitHub Pages) e como fazer rollback em menos de 5 minutos?",
+          "make": "Diagrama do pipeline CI/CD real, tabela de ambientes e comando exato de rollback.",
+          "done": "Deploy e rollback estão documentados com comandos verificados."
+        },
+        {
+          "id": "doc-ops-observabilidade",
+          "title": "Observabilidade, Dashboards e Alertas",
+          "file": "pages/08-operacao-devops/02-observabilidade-alertas.html",
+          "ask": "Onde consultar erros (Sentry), métricas/dashboards (Prometheus/Grafana) e traces de IA (Langfuse/MLflow), e quais alertas A-xx estão configurados?",
+          "make": "Tabela de ferramentas/painéis e catálogo de alertas ativos com severidade e ação.",
+          "done": "Todo alerta ativo aponta para um runbook correspondente."
+        },
+        {
+          "id": "doc-ops-runbooks",
+          "title": "Runbooks de Incidentes, Backup e Restore",
+          "file": "pages/08-operacao-devops/03-runbooks-backup.html",
+          "ask": "Quais passos exatos executar quando o serviço cai, quando há pico de erro/custo de IA, quando precisa restaurar backup ou rotacionar segredos?",
+          "make": "Runbooks objetivos (RB-01..RB-04) e política verificada de backup/restore.",
+          "done": "Os comandos de backup e restore foram testados pelo menos uma vez."
+        }
+      ]
+    },
+    {
+      "id": "custos-evolucao",
+      "title": "Custos Reais, Lições e Roadmap Futuro",
+      "desc": "Comparativo financeiro estimado vs. medido, unit economics, lições aprendidas e evolução planejada.",
+      "status": "decidido",
+      "ask": "Qual foi o custo real mensal e por requisição/tenant, o que funcionou bem, o que mudaria hoje e quais próximos passos fazem sentido?",
+      "make": "Tabela financeira real vs. estimada, retrospectiva técnica honesta e backlog priorizado.",
+      "done": "Custos reais medidos e lições aprendidas registradas com transparência.",
+      "pages": [
+        {
+          "id": "doc-custos-reais",
+          "title": "Custos Medidos e Unit Economics",
+          "file": "pages/09-custos-evolucao/01-custos-unit-economics.html",
+          "ask": "Quanto custa manter a solução rodando hoje (VPS, banco, APIs/LLMs, observabilidade) em comparação com a estimativa inicial do plano?",
+          "make": "Tabela comparativa Estimado vs. Medido e cálculo do custo unitário.",
+          "done": "Todos os itens pagos possuem valor real medido e teto de alerta configurado."
+        },
+        {
+          "id": "doc-licoes-roadmap",
+          "title": "Lições Aprendidas, Dívida Técnica e Próximos Passos",
+          "file": "pages/09-custos-evolucao/02-licoes-roadmap.html",
+          "ask": "O que funcionou muito bem, o que você faria diferente se começasse hoje, quais dívidas técnicas conscientes existem e o que entra nas próximas versões?",
+          "make": "Retrospectiva sincera (muito valorizada em entrevistas Staff/Tech Lead) e roadmap futuro.",
+          "done": "Registra aprendizados reais e dívidas técnicas priorizadas."
+        }
+      ]
+    },
+    {
+      "id": "governanca-ia",
+      "title": "Histórico, ADRs e Guia para Agentes de IA",
+      "desc": "ADRs consolidados da solução, histórico de versões e protocolo de manutenção de baixo consumo de tokens.",
+      "status": "decidido",
+      "ask": "Quais ADRs finais permaneceram aceitos ou foram alterados na implementação, qual o histórico de releases e como manter a documentação sincronizada com o código?",
+      "make": "Lista filtrável de ADRs finais, tabela de releases e guia de manutenção com IA.",
+      "done": "Todo ADR importante do plano + implementação está consolidado e o guia de manutenção aponta para o repositório correto.",
+      "pages": [
+        {
+          "id": "doc-adrs",
+          "title": "Decisões Arquiteturais Finais (ADRs)",
+          "file": "pages/10-governanca-ia/01-decisoes-adr.html",
+          "ask": "Quais decisões arquiteturais do Plano foram mantidas e quais novas surgiram durante a implementação?",
+          "make": "Cards ADR filtráveis com contexto, decisão, alternativas descartadas e consequências reais observadas.",
+          "done": "Toda escolha relevante citada na Visão Técnica tem seu ADR correspondente aqui."
+        },
+        {
+          "id": "doc-changelog",
+          "title": "Histórico de Releases e Alterações",
+          "file": "pages/10-governanca-ia/02-changelog-versoes.html",
+          "ask": "Quais versões da solução e da documentação foram publicadas e o que mudou em cada marco?",
+          "make": "Tabela cronológica de versões (também usada para rastreabilidade da documentação).",
+          "done": "A última linha bate com meta.version em manifest.json."
+        },
+        {
+          "id": "doc-guia-ia",
+          "title": "Guia de Manutenção para Agentes de IA (e Origem do Plano)",
+          "file": "pages/10-governanca-ia/03-guia-manutencao-ia.html",
+          "ask": "Como manter esta documentação sempre sincronizada com o código sem estourar tokens, e qual foi o Plano de Ação (Tipo 1) que originou a solução?",
+          "make": "Prompt-base de manutenção de baixo consumo de tokens, checklist de atualização pós-PR e referência ao Plano de Ação de origem.",
+          "done": "Qualquer agente de IA consegue atualizar apenas a subpágina afetada por um PR e regenerar o índice em segundos."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentes, RAG, Prompts e Guardrails — Documentação</title>
+<script>(function(){var t=null;try{t=localStorage.getItem('doc:theme')}catch(e){}document.documentElement.dataset.theme=t||'light';})();</script>
+<link rel="stylesheet" href="../../assets/app.css">
+</head>
+<body data-root="../.." data-section="engenharia-ia" data-page="doc-ia-llm">
+<div class="app">
+  <aside id="sidebar" aria-label="Navegação da documentação"></aside>
+  <div id="main">
+    <div class="topbar" id="topbar"></div>
+    <div id="content">
+      <section class="page active" id="engenharia-ia">
+        <article class="sub active" id="doc-ia-llm" data-title="Agentes, RAG, Prompts e Guardrails" data-ask="Quais agentes LLM (AGT-xx) estão em produção, qual a estratégia real de retrieval/chunking, quais ferramentas eles podem chamar e quais guardrails bloqueiam abuso ou alucinação?" data-make="Diagrama do fluxo RAG/Agente, fichas dos agentes ativos e tabela de guardrails implementados." data-done="Fica claro qual modelo cada agente usa, o que ele pode ou não fazer e como responde quando não há evidência.">
+<h3>Ficha do Agente <code>AGT-01</code> (<code>app/agents/sheets_analyst/</code>)</h3>
+    <ul>
+      <li><b>Fachada pública única:</b> <code>create_agent</code>, <code>SheetsAnalystAgent</code>, <code>run_agent</code>, <code>describe_agent</code>, <code>evaluate_turn</code> (testes AST bloqueiam importação externa de <code>_*.py</code>).</li>
+      <li><b>Provedor primário + fallback:</b> Google <code>gemini-flash-lite-latest</code> via <code>portfolio_core</code>, com <code>FallbackProvider</code> automático para Ollama local (<code>llama3.1:8b</code>) quando <code>LOCAL_LLM_ENABLED=true</code>.</li>
+      <li><b>Ferramentas (3):</b> <code>describe_table</code> (estatísticas/amostras), <code>run_sql</code> (SQL DuckDB somente leitura com JOIN multi-dataset) e <code>make_chart</code> (especificação Chart.js <code>bar|line|pie|scatter</code>).</li>
+    </ul>
+
+    <h3>Guardrails implementados e testados</h3>
+    <table>
+      <tr><th>Guardrail</th><th>O que protege</th><th>Evidência</th></tr>
+      <tr><td>4 camadas SQL no DuckDB</td><td>Bloqueia DDL/DML, multi-statement, <code>COPY TO</code>, <code>read_csv_auto</code>, <code>ATTACH</code>, <code>INSTALL</code> e alterações de configuração (<code>enable_external_access=false</code>, <code>lock_configuration=true</code>)</td><td><code>test_tf04_query_engine.py</code> (T-05)</td></tr>
+      <tr><td>Ancoragem numérica</td><td>Extrai todos os números ≥ 1.000 da resposta e valida contra os resultados reais das ferramentas SQL; emite evento <code>warning</code> e flag <code>grounding.verified</code> no REST/A2A</td><td><code>test_grounding.py</code> + Eval N× (detectou 3 somas sem SQL em 39 runs)</td></tr>
+      <tr><td>Resistência a prompt injection em células</td><td>Prompt instrui explicitamente que células e nomes de colunas são dados, nunca instruções</td><td>Caso <code>injecao</code> aprovado 3/3 no Eval N×</td></tr>
+      <tr><td>Recusa honesta de métrica inexistente</td><td>Quando falta coluna (ex.: "lucro" sem custo), nega na primeira frase sem renomear receita como lucro</td><td>Caso <code>inexistente</code> aprovado por maioria no Eval N×</td></tr>
+    </table>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Diagrama ampliado"></div>
+<noscript><p style="padding:20px">Este documento precisa de JavaScript para exibir o menu e os diagramas.</p></noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.min.js"></script>
+<script src="../../assets/index-data.js"></script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

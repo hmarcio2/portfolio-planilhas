@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de Manutenção para Agentes de IA (e Origem do Plano) — Documentação</title>
+<script>(function(){var t=null;try{t=localStorage.getItem('doc:theme')}catch(e){}document.documentElement.dataset.theme=t||'light';})();</script>
+<link rel="stylesheet" href="../../assets/app.css">
+</head>
+<body data-root="../.." data-section="governanca-ia" data-page="doc-guia-ia">
+<div class="app">
+  <aside id="sidebar" aria-label="Navegação da documentação"></aside>
+  <div id="main">
+    <div class="topbar" id="topbar"></div>
+    <div id="content">
+      <section class="page active" id="governanca-ia">
+        <article class="sub active" id="doc-guia-ia" data-title="Guia de Manutenção para Agentes de IA (e Origem do Plano)" data-ask="Como manter esta documentação sempre sincronizada com o código sem estourar tokens, e qual foi o Plano de Ação (Tipo 1) que originou a solução?" data-make="Prompt-base de manutenção de baixo consumo de tokens, checklist de atualização pós-PR e referência ao Plano de Ação de origem." data-done="Qualquer agente de IA consegue atualizar apenas a subpágina afetada por um PR e regenerar o índice em segundos.">
+<h3>Protocolo de manutenção de baixo consumo de tokens</h3>
+    <ol>
+      <li>Leia primeiro <code>docs/manifest.json</code> para localizar apenas a subpágina afetada por uma mudança de código.</li>
+      <li>Atualize somente a subpágina correspondente com fatos reais medidos (nunca edite o template original <code>plano-de-acao-template</code>).</li>
+      <li>Execute <code>python docs/scripts/atualizar_indice.py</code> para regenerar <code>docs/assets/index-data.js</code> e o Painel da Documentação.</li>
+    </ol>
+    <h3>Origem (Plano de Ação Tipo 1)</h3>
+    <p>Esta documentação as-built foi consolidada a partir do Plano de Ação modular em <code>action_plans/agente-de-planilhas/</code> (v2.0 · <code>plano-de-acao-template 3.1.0</code>), cobrindo as entregas <code>TF-00</code> a <code>TF-07</code>.</p>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Diagrama ampliado"></div>
+<noscript><p style="padding:20px">Este documento precisa de JavaScript para exibir o menu e os diagramas.</p></noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.min.js"></script>
+<script src="../../assets/index-data.js"></script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
