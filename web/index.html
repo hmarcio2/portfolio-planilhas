@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agente analista de planilhas</title>
+<title>Agente analista de planilhas · Plataforma REST &amp; A2A</title>
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="page.css">
 </head>
@@ -11,42 +11,109 @@
 
 <header class="top">
   <a class="brand" href="/">HM</a>
-  <nav><span class="muted">Projeto 02 · Agente analista de planilhas</span></nav>
+  <nav class="row gap">
+    <span class="muted">Projeto 02 · Agente analista de planilhas v2.0</span>
+    <a class="pill-link" href="/.well-known/agent.json" target="_blank" rel="noopener">Agent Card (A2A)</a>
+  </nav>
 </header>
 
 <main>
   <h1 class="title">Pergunte aos seus dados</h1>
-  <p class="lead">Envie uma planilha e converse com um agente que roda SQL de verdade sobre ela, mostra gráficos e aponta insights.</p>
+  <p class="lead">Analise planilhas com SQL DuckDB somente leitura, gráficos e ancoragem numérica — no <strong>Modo Demo</strong> efêmero ou via <strong>Plataforma Multi-Tenant (REST + A2A)</strong>.</p>
 
-  <section id="upload-box" class="panel">
-    <label class="drop" id="drop">
-      <input type="file" id="file" accept=".csv,.xlsx">
-      <strong>Escolha um .csv ou .xlsx</strong>
-      <span class="muted">ou arraste para cá · até 5 MB · apagado em 30 minutos</span>
-    </label>
-    <p class="muted small">Não envie dados pessoais ou sigilosos. O conteúdo é processado por uma IA via API.</p>
-    <p id="upload-status" class="status" role="status"></p>
+  <div class="mode-tabs" role="tablist" aria-label="Modo de operação">
+    <button type="button" class="tab active" id="tab-demo" role="tab" aria-selected="true">Modo Demo (efêmero · 30 min)</button>
+    <button type="button" class="tab" id="tab-api" role="tab" aria-selected="false">Playground API / A2A (API Key)</button>
+  </div>
+
+  <!-- ========== MODO DEMO EFÊMERO ========== -->
+  <section id="panel-demo">
+    <section id="upload-box" class="panel">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept=".csv,.xlsx">
+        <strong>Escolha um .csv ou .xlsx</strong>
+        <span class="muted">ou arraste para cá · até 5 MB · apagado em 30 minutos</span>
+      </label>
+      <p class="muted small">Não envie dados pessoais ou sigilosos. O conteúdo é processado por uma IA via API.</p>
+      <p id="upload-status" class="status" role="status"></p>
+    </section>
+
+    <section id="workspace" hidden>
+      <div class="panel">
+        <div class="row between">
+          <strong id="filename"></strong>
+          <span class="row gap">
+            <a class="btn" id="report" href="#" download="analise.md">Baixar relatório</a>
+            <button type="button" class="btn" id="reset">Nova planilha</button>
+          </span>
+        </div>
+        <div id="tables" class="tables"></div>
+      </div>
+
+      <div id="log" class="log" role="log" aria-live="polite"></div>
+
+      <ul id="examples" class="chips examples"></ul>
+      <form id="form" class="ask" autocomplete="off">
+        <input id="question" type="text" maxlength="1000" placeholder="Ex.: qual categoria vendeu mais por mês?" aria-label="Pergunta" required>
+        <button type="submit" class="btn primary" id="send">Perguntar</button>
+        <button type="button" class="btn" id="stop" hidden>Parar</button>
+      </form>
+    </section>
   </section>
 
-  <section id="workspace" hidden>
+  <!-- ========== MODO PLATAFORMA API / A2A ========== -->
+  <section id="panel-api" hidden>
     <div class="panel">
-      <div class="row between">
-        <strong id="filename"></strong>
-        <span class="row gap">
-          <a class="btn" id="report" href="#" download="analise.md">Baixar relatório</a>
-          <button type="button" class="btn" id="reset">Nova planilha</button>
-        </span>
-      </div>
-      <div id="tables" class="tables"></div>
+      <form id="api-connect-form" class="row gap" autocomplete="off">
+        <input id="api-key-input" type="password" class="input-grow" placeholder="Cole sua X-API-Key (shk_live_...)" aria-label="API Key do projeto" required>
+        <button type="submit" class="btn primary" id="api-connect-btn">Conectar projeto</button>
+        <button type="button" class="btn" id="api-disconnect-btn" hidden>Desconectar</button>
+      </form>
+      <p id="api-auth-status" class="status small" role="status"></p>
     </div>
 
-    <div id="log" class="log" role="log" aria-live="polite"></div>
+    <div id="api-workspace" hidden>
+      <div class="panel">
+        <div class="row between">
+          <div>
+            <strong id="api-project-title"></strong>
+            <span id="api-project-meta" class="muted small"></span>
+          </div>
+          <button type="button" class="btn" id="api-refresh-btn">Atualizar catálogo</button>
+        </div>
 
-    <ul id="examples" class="chips examples"></ul>
-    <form id="form" class="ask" autocomplete="off">
-      <input id="question" type="text" maxlength="1000" placeholder="Ex.: qual categoria vendeu mais por mês?" aria-label="Pergunta" required>
-      <button type="submit" class="btn primary" id="send">Perguntar</button>
-    </form>
+        <form id="api-upload-form" class="upload-grid" autocomplete="off">
+          <input id="api-slug" type="text" placeholder="slug (ex.: vendas-2026)" required>
+          <input id="api-desc" type="text" placeholder="descrição para busca semântica pgvector">
+          <input id="api-file" type="file" accept=".csv,.xlsx" required>
+          <button type="submit" class="btn primary" id="api-upload-btn">Subir dataset (≤ 25 MB)</button>
+        </form>
+        <p id="api-upload-status" class="status small" role="status"></p>
+
+        <div class="row gap search-row">
+          <input id="api-search" type="text" class="input-grow" placeholder="Busca semântica (pgvector), ex.: faturamento por região">
+          <button type="button" class="btn" id="api-search-btn">Buscar</button>
+          <button type="button" class="btn" id="api-clear-search-btn">Todos</button>
+        </div>
+
+        <div id="api-datasets" class="dataset-list"></div>
+        <p class="muted small">Marque de 1 a 5 datasets para <strong>JOIN</strong> explícito ou deixe desmarcado para descoberta automática via <code>pgvector</code>.</p>
+      </div>
+
+      <div id="api-log" class="log" role="log" aria-live="polite"></div>
+
+      <form id="api-query-form" class="ask" autocomplete="off">
+        <input id="api-question" type="text" maxlength="4000" placeholder="Pergunte aos datasets selecionados (ou deixe o pgvector escolher)…" aria-label="Pergunta API" required>
+        <button type="submit" class="btn primary" id="api-send">Consultar (SSE)</button>
+        <button type="button" class="btn" id="api-stop" hidden>Parar</button>
+      </form>
+
+      <details class="panel inspector">
+        <summary>Inspetor REST &amp; Google A2A (JSON-RPC 2.0)</summary>
+        <p class="muted small">Endpoints ativos nesta instância para consumo por aplicações convencionais ou outros agentes:</p>
+        <pre id="api-snippets" class="code-box"></pre>
+      </details>
+    </div>
   </section>
 </main>
 

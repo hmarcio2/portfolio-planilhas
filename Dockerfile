@@ -24,6 +24,9 @@ WORKDIR /srv
 COPY --from=builder /opt/venv /opt/venv
 COPY --chown=app app ./app
 COPY --chown=app web ./web
+COPY --chown=app alembic.ini ./alembic.ini
+COPY --chown=app migrations ./migrations
+RUN mkdir -p /srv/data/parquet && chown -R app:app /srv/data
 USER app
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \

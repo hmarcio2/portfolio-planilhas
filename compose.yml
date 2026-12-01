@@ -1,22 +1,44 @@
-# Produção/VPS: só puxa a imagem do GHCR. A rede "edge" é criada pelo repositório portfolio-edge.
-# Localmente, use também o compose.local.yml (constrói a imagem e publica a porta).
+# Produção/VPS (Hostinger KVM 4 · 16 GB RAM · 8 vCPUs): puxa a imagem do GHCR.
+# Redes externas: "edge" (portfolio-edge/Caddy) e "data-net" (_data/PostgreSQL 16 + pgvector).
+# Calibrado pelos benchmarks locais M2/M3 (pico 182 MiB → mem_limit 1536m com folga para 2× DuckDB 512MB + XLSX 25MB).
 services:
   planilhas:
     image: ${IMAGE:-ghcr.io/hmarcio2/portfolio-planilhas}:${IMAGE_TAG:-latest}
+    container_name: planilhas-api
     restart: unless-stopped
     env_file: .env
     environment:
       PORTFOLIO_TRUST_PROXY: "1"
-    networks: [edge]
+      STORAGE_BACKEND: fs
+      STORAGE_ROOT: /srv/data/parquet
+    volumes:
+      - portfolio_datasets_parquet:/srv/data/parquet
+    networks:
+      - edge
+      - data-net
     read_only: true
     tmpfs:
       - /tmp:size=512m
     cap_drop: [ALL]
     security_opt:
       - no-new-privileges:true
-    mem_limit: 1g
+    mem_limit: 1536m
+    cpus: 2.0
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  portfolio_datasets_parquet:
+    external: true
+    name: portfolio_datasets_parquet
 
 networks:
   edge:
     external: true
     name: edge
+  data-net:
+    external: true
+    name: data-net

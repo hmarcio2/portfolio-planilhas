@@ -2,7 +2,7 @@
 planilhas.{$DOMAIN} {
 	encode zstd gzip
 	request_body {
-		max_size 6MB
+		max_size 26MB
 	}
 	reverse_proxy planilhas:8000 {
 		flush_interval -1

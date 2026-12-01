@@ -115,3 +115,50 @@ def build_cases(df: pd.DataFrame) -> list[Case]:
 
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro",
          "novembro", "dezembro"]
+
+
+def build_product_catalog() -> pd.DataFrame:
+    """Segunda planilha para casos multi-dataset JOIN (EV-11..EV-13)."""
+    return pd.DataFrame(
+        {
+            "Produto": ["Café", "Chá", "Açúcar", "Leite", "Pão"],
+            "Categoria": ["Bebidas", "Bebidas", "Mercearia", "Laticínios", "Padaria"],
+            "Custo Unitário": [8.50, 4.20, 3.10, 5.00, 2.80],
+        }
+    )
+
+
+def build_multi_dataset_cases(df_sales: pd.DataFrame, df_catalog: pd.DataFrame) -> list[Case]:
+    """Casos EV-11..EV-13 exigindo JOIN entre `vendas` e `catalogo` no DuckDB sandbox."""
+    merged = df_sales.merge(df_catalog, on="Produto", how="inner")
+    merged["receita"] = merged["Quantidade"] * merged["Preço Unitário"]
+    merged["margem"] = merged["Quantidade"] * (merged["Preço Unitário"] - merged["Custo Unitário"])
+
+    by_cat = merged.groupby("Categoria")["receita"].sum().sort_values(ascending=False)
+    top_cat, top_cat_val = str(by_cat.index[0]), float(by_cat.iloc[0])
+    total_margin = float(merged["margem"].sum())
+    sul_bebidas = float(merged[(merged["Região"] == "Sul") & (merged["Categoria"] == "Bebidas")]["receita"].sum())
+
+    return [
+        Case(
+            "join_cat_top",
+            "Cruzando vendas e catálogo de produtos, qual categoria gerou a maior receita total e qual o valor?",
+            lambda a: has_word(a, top_cat) and has_number(a, top_cat_val),
+            f"{top_cat} ({top_cat_val:.2f})",
+            note="Multi-dataset JOIN (EV-11)",
+        ),
+        Case(
+            "join_margem",
+            "Usando o custo unitário do catálogo e as vendas, qual foi a margem bruta total (quantidade × (preço unitário - custo unitário))?",
+            lambda a: has_number(a, total_margin),
+            f"{total_margin:.2f}",
+            note="Multi-dataset JOIN (EV-12)",
+        ),
+        Case(
+            "join_sul_beb",
+            "Qual a receita da categoria Bebidas na região Sul, cruzando vendas com catálogo?",
+            lambda a: has_number(a, sul_bebidas),
+            f"{sul_bebidas:.2f}",
+            note="Multi-dataset JOIN (EV-13)",
+        ),
+    ]
