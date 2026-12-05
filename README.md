@@ -1,6 +1,6 @@
 # 02 · Agente analista de planilhas
 
-Envie um `.csv` ou `.xlsx`, faça perguntas em linguagem natural e receba respostas calculadas com SQL, gráficos e insights. É a versão pública do que foi feito no projeto DSS (planilha → Parquet → DuckDB → agente ReAct).
+Envie um `.csv` ou `.xlsx`, faça perguntas em linguagem natural e receba respostas calculadas com SQL, gráficos e insights. É a versão pública do que foi feito no projeto de agente com RAG (planilha → Parquet → DuckDB → agente ReAct).
 
 **Status:** funcional localmente, com 97 testes, tracing opcional no Langfuse e avaliação com o Gemini Flash-Lite real (resultados abaixo). Falta comparar com outros modelos e publicar a demo.
 
@@ -98,7 +98,7 @@ No PowerShell, **no seu terminal** (não cole a chave no chat):
 
 ```powershell
 $env:GOOGLE_API_KEY = "sua-chave"      # ou ponha num .env na raiz do Portfolio
-cd C:\Users\Marcio\Documents\python\Portfolio\02-agente-planilhas
+cd C:\caminho\para\02-agente-planilhas
 ..\.venv\Scripts\python -m evaluation.run_eval --only linhas receita_total   # 2 perguntas, custo baixo
 ..\.venv\Scripts\python -m evaluation.run_eval                                # as 10 perguntas
 ..\.venv\Scripts\python -m evaluation.run_eval --provider ollama --model llama3.1:8b   # modelo local
